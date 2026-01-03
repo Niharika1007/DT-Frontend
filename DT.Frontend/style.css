@@ -1,0 +1,134 @@
+/* RESET */
+* {
+  box-sizing: border-box;
+}
+
+/* BASE */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+}
+
+/* HEADER */
+.header {
+  height: 60px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+
+/* MAIN LAYOUT */
+.container {
+  display: flex;
+  height: calc(100vh - 60px);
+}
+
+/* JOURNEY BOARD */
+.journey-board {
+  position: relative;
+  transition: width 0.3s ease;
+  overflow: hidden;
+  border-right: 1px solid #ccc;
+}
+
+/* COLLAPSED STATE (Image 1) */
+.journey-board.collapsed {
+  width: 56px;
+  background-color: #111;
+}
+
+/* EXPANDED STATE (Image 2) */
+.journey-board.expanded {
+  width: 360px;
+  background-color: #ffffff;
+}
+
+/* CONTENT VISIBILITY */
+.journey-board.collapsed .journey-content {
+  display: none;
+}
+
+.journey-board.expanded .journey-content {
+  display: block;
+}
+
+/* TOGGLE BUTTON — FIXED VISIBILITY */
+.toggle-btn {
+  position: absolute;
+  top: 18px;
+  right: -16px;
+
+  width: 32px;
+  height: 32px;
+
+  border-radius: 50%;
+  border: 1px solid #ccc;
+
+  background-color: #ffffff;
+  color: #111;
+
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+/* Hover feedback */
+.toggle-btn:hover {
+  background-color: #f0f0f0;
+}
+
+/* JOURNEY CONTENT */
+.journey-content {
+  padding: 20px;
+}
+
+.journey-content h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+/* CARDS */
+.card {
+  background-color: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.card p {
+  margin: 0;
+  font-size: 12px;
+  color: #555;
+}
+
+/* MAIN CONTENT AREA */
+.background-content {
+  flex: 1;
+  padding: 24px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .journey-board.expanded {
+    width: 100%;
+    position: absolute;
+    z-index: 20;
+  }
+}
